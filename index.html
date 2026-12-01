@@ -542,7 +542,7 @@ a.rel="noopener noreferrer";
 a.textContent="DESCHIDE PROIECTUL LIVE →";
 target.append(a);
 }else{
-(works[index]||[]).forEach(([name,file,type])=>{
+(works[index===16?11:index]||[]).forEach(([name,file,type])=>{
 const card=document.createElement("article");
 card.className="work";
 
