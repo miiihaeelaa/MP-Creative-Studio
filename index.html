@@ -283,7 +283,7 @@ const services=[
 ["📇","Cărți de vizită & flyere","Materiale pentru print."],
 ["💌","Invitații evenimente","Invitații personalizate."],
 ["📱","Social media design","Postări, story-uri și reclame."],
-["📖","Meniuri & cataloage","Cataloage și liste de prețuri."],
+["📖","Meniuri & liste de prețuri","Meniuri și materiale pentru prezentarea produselor."],
 ["🏷️","Etichete & ambalaje","Packaging și etichete."],
 ["📊","Prezentări profesionale","Prezentări de companie."],
 ["📔","Plannere & e-book-uri","Produse digitale și printabile."],
@@ -293,7 +293,8 @@ const services=[
 ["🚀","Landing page-uri","Pagini de promovare."],
 ["💻","Aplicații web & CRM","Sisteme de organizare."],
 ["📅","Sisteme de rezervări","Programări online."],
-["📈","Dashboard-uri & rapoarte","Analiză și indicatori."]
+["📈","Dashboard-uri & rapoarte","Analiză și indicatori."],
+["🗂️","Cataloage digitale","Cataloage interactive și variante PDF pentru prezentarea colecțiilor."]
 ];
 
 const works=[
@@ -381,6 +382,10 @@ const works=[
 [
 ["THE ESSENCE OF ELEGANCE","essence-video","video"],
 ["LUMIÈRE BEAUTY","lumiere-video","video"]
+],
+[
+["MODÉRA – Catalog haine","Modera_Catalog_Haine.pdf","pdf"],
+["URBANÉ – Catalog haine","Urbane_Catalog_Haine.pdf","pdf"]
 ]
 ];
 
@@ -390,7 +395,9 @@ const projects=[
 ["MINI CHEF","Landing page","https://mini-chef-landing.vercel.app/","#e5aa7c","#f7dbb4"],
 ["CRM TELESALES","Aplicație web & CRM","https://crm-telesales-showcase.vercel.app/","#42306c","#a98ce1"],
 ["LUMIÈRE BEAUTY","Sistem de rezervări","https://lumiere-beauty-booking.vercel.app/","#c88f9b","#f2d5d6"],
-["NEXORA ANALYTICS","Dashboard & rapoarte","https://nexora-analytics-dashboard.vercel.app/","#41357b","#8c7be8"]
+["NEXORA ANALYTICS","Dashboard & rapoarte","https://nexora-analytics-dashboard.vercel.app/","#41357b","#8c7be8"],
+["MODÉRA","Catalog online de haine","assets/Modera_Catalog_Online.html","#8b7765","#d9c8b4"],
+["URBANÉ","Catalog online de haine","assets/Urbane_Catalog_Online.html","#344b4b","#b9c9bd"]
 ];
 
 const $=id=>document.getElementById(id);
@@ -526,7 +533,7 @@ $("categoryTitle").textContent=services[index][1];
 const target=$("categoryItems");
 target.replaceChildren();
 
-if(index>=10){
+if(index>=10 && index<=15){
 const a=document.createElement("a");
 a.className="btn";
 a.href=projects[index-10][2];
