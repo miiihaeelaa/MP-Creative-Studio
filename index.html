@@ -288,13 +288,7 @@ const services=[
 ["📊","Prezentări profesionale","Prezentări de companie."],
 ["📔","Plannere & e-book-uri","Produse digitale și printabile."],
 ["🎬","Videoclipuri promoționale","Materiale video de promovare."],
-["🌐","Site-uri de prezentare","Website-uri profesionale."],
-["🛍️","Magazine online","Concepte e-commerce."],
-["🚀","Landing page-uri","Pagini de promovare."],
-["💻","Aplicații web & CRM","Sisteme de organizare."],
-["📅","Sisteme de rezervări","Programări online."],
-["📈","Dashboard-uri & rapoarte","Analiză și indicatori."],
-["🗂️","Cataloage digitale","Cataloage interactive și variante PDF pentru prezentarea colecțiilor."]
+["🗂️","Cataloage digitale","Cataloage interactive și cataloage PDF pentru prezentarea colecțiilor."]
 ];
 
 const works=[
@@ -533,16 +527,7 @@ $("categoryTitle").textContent=services[index][1];
 const target=$("categoryItems");
 target.replaceChildren();
 
-if(index>=10 && index<=15){
-const a=document.createElement("a");
-a.className="btn";
-a.href=projects[index-10][2];
-a.target="_blank";
-a.rel="noopener noreferrer";
-a.textContent="DESCHIDE PROIECTUL LIVE →";
-target.append(a);
-}else{
-(works[index===16?11:index]||[]).forEach(([name,file,type])=>{
+(works[index===10?10:index]||[]).forEach(([name,file,type])=>{
 const card=document.createElement("article");
 card.className="work";
 
@@ -588,7 +573,6 @@ heading.textContent=name;
 card.append(heading);
 target.append(card);
 });
-}
 category.showModal();
 }
 
