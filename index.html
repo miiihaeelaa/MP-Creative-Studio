@@ -636,9 +636,16 @@ function openWebCategory(categoryName){
 $("categoryTitle").textContent=categoryName;
 const target=$("categoryItems");
 target.replaceChildren();
-const matching=projects.filter(project=>project[1]===categoryName.replace("Website-uri","Website de").replace("Landing page-uri","Landing page").replace("Aplicații web & CRM","Aplicație web & CRM").replace("Cataloage online","Catalog online de haine") || (
-categoryName==="Cataloage online" && project[1]==="Catalog online de haine"
-));
+const categoryMap={
+"Website-uri de prezentare":["Website de prezentare"],
+"Magazine online":["Magazin online"],
+"Landing page-uri":["Landing page"],
+"Aplicații web & CRM":["Aplicație web & CRM"],
+"Sisteme de rezervări":["Sistem de rezervări"],
+"Dashboard-uri & rapoarte":["Dashboard & rapoarte"],
+"Cataloage online":["Catalog online de haine"]
+};
+const matching=projects.filter(project=>(categoryMap[categoryName]||[]).includes(project[1]));
 matching.forEach(([name,kind,url,color1,color2])=>{
 const card=document.createElement("article");
 card.className="work";
