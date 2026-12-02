@@ -203,9 +203,9 @@ section{padding:55px 0}
 <div class="section-head">
 <div class="eyebrow">Portofoliu digital</div>
 <h2>Site-uri și aplicații web</h2>
-<p>Explorează proiectele demonstrative.</p>
+<p>Alege o categorie pentru a descoperi proiectele.</p>
 </div>
-<div class="portfolio-grid" id="portfolioGrid"></div>
+<div class="service-grid" id="webCategoryGrid"></div>
 </div>
 </section>
 
@@ -622,28 +622,67 @@ webGroup.append(option);
 });
 $("service").append(webGroup);
 
-projects.forEach(([name,category,url,color1,color2])=>{
+const webCategories=[
+["🌐","Website-uri de prezentare","Site-uri de prezentare pentru branduri și afaceri."],
+["🛍️","Magazine online","Magazine e-commerce și vitrine de produse."],
+["🚀","Landing page-uri","Pagini dedicate campaniilor și ofertelor."],
+["💻","Aplicații web & CRM","Platforme și sisteme personalizate."],
+["📅","Sisteme de rezervări","Programări și rezervări online."],
+["📊","Dashboard-uri & rapoarte","Panouri de control și rapoarte."],
+["🗂️","Cataloage online","Cataloage digitale interactive."]
+];
+
+function openWebCategory(categoryName){
+$("categoryTitle").textContent=categoryName;
+const target=$("categoryItems");
+target.replaceChildren();
+const matching=projects.filter(project=>project[1]===categoryName.replace("Website-uri","Website de").replace("Landing page-uri","Landing page").replace("Aplicații web & CRM","Aplicație web & CRM").replace("Cataloage online","Catalog online de haine") || (
+categoryName==="Cataloage online" && project[1]==="Catalog online de haine"
+));
+matching.forEach(([name,kind,url,color1,color2])=>{
 const card=document.createElement("article");
-card.className="project";
+card.className="work";
 const art=document.createElement("div");
 art.className="project-art";
-art.style.background=`linear-gradient(135deg,${color1},${color2})`;
-art.textContent=name.split(" ")[0];
-const body=document.createElement("div");
-body.className="project-body";
-const label=document.createElement("div");
-label.className="project-category";
-label.textContent=category;
-const title=document.createElement("h3");
-title.textContent=name;
+art.style.cssText=`background:linear-gradient(135deg,${color1},${color2});min-height:150px;display:grid;place-items:center;color:#fff;font-size:1.6rem;font-weight:600`;
+art.textContent=name;
+const heading=document.createElement("strong");
+heading.textContent=name;
 const link=document.createElement("a");
 link.href=url;
 link.target="_blank";
 link.rel="noopener noreferrer";
+link.className="btn";
 link.textContent="VEZI PROIECTUL LIVE →";
-body.append(label,title,link);
-card.append(art,body);
-$("portfolioGrid").append(card);
+card.append(art,heading,link);
+target.append(card);
+});
+if(!matching.length){
+const note=document.createElement("p");
+note.textContent="Proiectele din această categorie vor fi adăugate aici.";
+target.append(note);
+}
+category.showModal();
+}
+
+webCategories.forEach(([icon,title,description])=>{
+const card=document.createElement("article");
+card.className="service";
+card.tabIndex=0;
+card.setAttribute("role","button");
+const iconDiv=document.createElement("div");
+iconDiv.className="service-icon";
+iconDiv.textContent=icon;
+const heading=document.createElement("h3");
+heading.textContent=title;
+const paragraph=document.createElement("p");
+paragraph.textContent=description;
+card.append(iconDiv,heading,paragraph);
+card.onclick=()=>openWebCategory(title);
+card.onkeydown=e=>{
+if(e.key==="Enter"||e.key===" "){e.preventDefault();openWebCategory(title);}
+};
+$("webCategoryGrid").append(card);
 });
 
 $("discoverPortfolio").onclick=()=>$("portfolioChoice").showModal();
