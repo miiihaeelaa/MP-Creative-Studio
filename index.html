@@ -604,6 +604,24 @@ option.textContent=title;
 $("service").append(option);
 });
 
+const webGroup=document.createElement("optgroup");
+webGroup.label="Site-uri și aplicații web";
+[
+"Site-uri de prezentare",
+"Magazine online",
+"Landing page-uri",
+"Aplicații web & CRM",
+"Sisteme de rezervări",
+"Dashboard-uri & rapoarte",
+"Cataloage online"
+].forEach(title=>{
+const option=document.createElement("option");
+option.value=title;
+option.textContent=title;
+webGroup.append(option);
+});
+$("service").append(webGroup);
+
 projects.forEach(([name,category,url,color1,color2])=>{
 const card=document.createElement("article");
 card.className="project";
